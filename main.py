@@ -6,6 +6,12 @@ import sys
 
 ENTRY_LINE = "I didn't knock your cup off. The table had been edging it toward the drop all morning — I just watched. Check the table's alibi; mine is a nap."
 
+# Guards
+if "\n" in ENTRY_LINE:
+    raise ValueError("ENTRY_LINE must not contain internal newlines")
+if len(ENTRY_LINE) > 280:
+    raise ValueError(f"ENTRY_LINE must be at most 280 characters (got {len(ENTRY_LINE)})")
+
 
 def write_entry(output_dir: str = "/output", line: str = ENTRY_LINE) -> None:
     """Write ENTRY_LINE to $MAKEFUN_OUTPUT_DIR/entry.txt with a read-back self-check.
